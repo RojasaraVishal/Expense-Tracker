@@ -1,0 +1,108 @@
+<div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+    <h2 class="text-primary fw-bold m-0"><i class="fas fa-chart-line me-2"></i>Statistics</h2>
+    <span class="badge bg-primary text-white p-2 px-3 rounded-pill shadow-sm">
+        {{getTotalCount()}} Total Transactions
+    </span>
+</div>
+
+<!-- KPI Cards using AngularJS Expressions -->
+<div class="row mb-5">
+    <!-- Total Savings/Expense -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card bg-gradient text-white shadow" style="background: linear-gradient(135deg, #0d6efd, #00d2ff); border-radius: 15px; border: none;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-black-50 text-uppercase fw-bold mb-1" style="letter-spacing: 1px;">Total Spending</h6>
+                        <h1 class="display-5 fw-bold mb-0 text-black">{{getTotalExpenses() | currency:'&#8377;'}}</h1>
+                    </div>
+                    <div class="opacity-50">
+                        <i class="fas fa-wallet fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Highest Single Expense -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card bg-gradient text-white shadow" style="background: linear-gradient(135deg, #dc3545, #ff6b6b); border-radius: 15px; border: none;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-black-50 text-uppercase fw-bold mb-1" style="letter-spacing: 1px;">Highest Single Spend</h6>
+                        <h2 class="display-6 fw-bold mb-1 text-black">{{getHighestExpense().amount | currency:'&#8377;'}}</h2>
+                        <small class="text-black-50 fw-semibold" ng-if="getHighestExpense().amount > 0">
+                            {{getHighestExpense().name}} <br/>
+                            <i class="far fa-calendar-alt mt-1"></i> {{getHighestExpense().date | date:'shortDate'}}
+                        </small>
+                    </div>
+                    <div class="opacity-50">
+                        <i class="fas fa-exclamation-circle fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Average Spend -->
+    <div class="col-md-12 col-lg-4 mb-4">
+        <div class="card bg-gradient text-white shadow" style="background: linear-gradient(135deg, #198754, #20c997); border-radius: 15px; border: none;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-black-50 text-uppercase fw-bold mb-1" style="letter-spacing: 1px;">Average Spend</h6>
+                        <h1 class="display-5 fw-bold mb-0 text-black" ng-if="getTotalCount() > 0">
+                            {{getTotalExpenses() / getTotalCount() | currency:'&#8377;'}}
+                        </h1>
+                        <h1 class="display-5 fw-bold mb-0 text-black" ng-if="getTotalCount() === 0">
+                            ₹0.00
+                        </h1>
+                    </div>
+                    <div class="opacity-50">
+                        <i class="fas fa-balance-scale fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Category Breakdown using ng-repeat -->
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
+            <div class="card-header bg-white py-4 border-bottom-0">
+                <h5 class="mb-0 fw-bold text-dark">Category Breakdown</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="px-4 py-3 border-0 text-muted col-6">Category</th>
+                                <th class="py-3 border-0 text-muted col-3 text-end">Amount</th>
+                                <th class="py-3 border-0 text-muted col-3 px-4 text-end">% of Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="(cat, amount) in getCategorySummary()" ng-if="amount > 0">
+                                <td class="px-4 py-3">
+                                    <span class="badge badge-{{cat}} d-inline-block rounded-circle me-2" style="width: 12px; height: 12px; padding: 0; color: transparent;">-</span>
+                                    <span class="fw-semibold text-dark">{{cat}}</span>
+                                </td>
+                                <td class="py-3 fw-bold text-end">{{amount | currency:'&#8377;'}}</td>
+                                <td class="py-3 px-4 text-end text-muted">
+                                    {{ getTotalExpenses() > 0 ? ((amount / getTotalExpenses()) * 100 | number:1) : 0 }}%
+                                </td>
+                            </tr>
+                            <tr ng-if="getTotalExpenses() === 0">
+                                <td colspan="3" class="text-center py-4 text-muted">No data available yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

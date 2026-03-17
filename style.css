@@ -1,0 +1,314 @@
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --accent-color: #4cc9f0;
+    --success-color: #4caf50;
+    --danger-color: #f43f5e;
+    --warning-color: #f59e0b;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography & General */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Glassmorphism Navbar */
+.navbar {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+    padding: 15px 0 !important;
+}
+
+.navbar-brand {
+    color: var(--primary-color) !important;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 0 5px;
+    border-radius: 10px;
+    padding: 10px 18px !important;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color) !important;
+    background: rgba(67, 97, 238, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Animations setup for views */
+.view-container {
+    position: relative;
+    min-height: 600px;
+    overflow-x: hidden;
+    padding-bottom: 50px;
+}
+
+.view-animate.ng-enter, .view-animate.ng-leave {
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+.view-animate.ng-enter {
+    opacity: 0;
+    transform: translateY(20px);
+}
+.view-animate.ng-enter.ng-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.view-animate.ng-leave {
+    opacity: 1;
+    transform: translateY(0);
+}
+.view-animate.ng-leave.ng-leave-active {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+/* Smooth Table Row Animations */
+.expense-row.ng-enter, .expense-row.ng-leave, .expense-row.ng-move {
+    transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) all;
+}
+
+.expense-row.ng-enter {
+    opacity: 0;
+    transform: translateX(-15px);
+}
+.expense-row.ng-enter.ng-enter-active {
+    opacity: 1;
+    transform: translateX(0);
+}
+.expense-row.ng-leave {
+    opacity: 1;
+    transform: translateX(0);
+}
+.expense-row.ng-leave.ng-leave-active {
+    opacity: 0;
+    transform: translateX(15px);
+}
+.expense-row.ng-move {
+    opacity: 0.5;
+}
+.expense-row.ng-move.ng-move-active {
+    opacity: 1;
+}
+
+/* Premium Card Styling */
+.card {
+    border-radius: 20px;
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.06);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: var(--card-bg);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: 0 15px 50px -10px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Inputs and Forms */
+.form-control, .form-select {
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    background-color: #f8fafc;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Form Labels */
+.form-label {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 12px 28px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-transform: none;
+    letter-spacing: 0.3px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    border: none;
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    box-shadow: 0 12px 25px rgba(67, 97, 238, 0.4);
+    transform: translateY(-3px) scale(1.02);
+}
+
+.btn-outline-secondary {
+    border: 2px solid var(--border-color);
+    color: var(--text-muted);
+    background: white;
+}
+
+.btn-outline-secondary:hover {
+    border-color: var(--text-muted);
+    color: var(--text-main);
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.btn-light {
+    background-color: #f1f5f9;
+    border: none;
+}
+
+.btn-light:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-outline-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(244, 63, 94, 0.2);
+}
+
+/* Custom Badges */
+.badge {
+    padding: 0.6em 1.2em;
+    font-weight: 600;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badge-Food { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); color: #d6336c; }
+.badge-Travel { background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%); color: #1c7ed6; }
+.badge-Shopping { background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%); color: #7048e8; }
+.badge-Bills { background: linear-gradient(120deg, #ffecd2 0%, #fcb69f 100%); color: #e8590c; }
+.badge-Other { background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%); color: #495057; }
+
+/* Table styling */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-main);
+}
+.table > :not(caption) > * > * {
+    padding: 1.2rem 1.5rem;
+    border-bottom-color: var(--border-color);
+}
+.table tbody tr {
+    transition: all 0.3s ease;
+}
+.table tbody tr:hover {
+    background-color: rgba(67, 97, 238, 0.03) !important;
+    transform: scale(1.01);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border-radius: 10px;
+}
+.table thead th {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* Gradient text */
+.text-gradient {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Mobile directive card */
+.expense-card-item {
+    border-left: 6px solid transparent;
+    border-radius: 16px;
+}
+.expense-card-item:nth-child(5n+1) { border-left-color: #ff9a9e; }
+.expense-card-item:nth-child(5n+2) { border-left-color: #a1c4fd; }
+.expense-card-item:nth-child(5n+3) { border-left-color: #e0c3fc; }
+.expense-card-item:nth-child(5n+4) { border-left-color: #fcb69f; }
+.expense-card-item:nth-child(5n) { border-left-color: #ebedee; }
+
+/* Home page gradient bg */
+.hero-card {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.3);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.5);
+}

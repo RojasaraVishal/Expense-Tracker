@@ -1,0 +1,27 @@
+<div class="row align-items-center mt-3 mt-md-5 mb-5 slide-in">
+    <div class="col-md-7 pe-md-5">
+        <h1 class="display-3 fw-bolder text-gradient mb-3">Track Every Penny.</h1>
+        <p class="lead text-muted mb-4" style="font-size: 1.25rem; line-height: 1.7;">
+            Daily Expense Tracker is a simple, elegant single-page application that helps you monitor your spending habits.
+            Built gracefully with AngularJS, making it blazingly fast with no page reloads.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#!/add" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                <i class="fas fa-plus me-2"></i>Add Expense
+            </a>
+            <a href="#!/list" class="btn btn-outline-secondary btn-lg rounded-pill px-5">
+                View List
+            </a>
+        </div>
+    </div>
+    <div class="col-md-5 text-center mt-5 mt-md-0">
+        <div class="card hero-card text-white shadow-lg mx-auto" style="max-width: 380px; border-radius: 30px;">
+            <div class="card-body p-5 py-5">
+                <div class="mb-4 text-white-50"><i class="fas fa-wallet fa-4x" style="opacity: 0.8"></i></div>
+                <h4 class="card-title h6 mb-2 text-uppercase fw-bold text-white-50 tracking-wide" style="letter-spacing: 2px;">Total Expenses</h4>
+                <h2 class="display-4 fw-bolder mb-0 text-white">{{getTotalExpenses() | currency:'&#8377;'}}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
